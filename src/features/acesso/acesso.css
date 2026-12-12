@@ -218,3 +218,27 @@
 .crmv-number {
   flex: 1;
 }
+
+.consent-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 4px 0 14px;
+  color: #444;
+  font-size: 13px;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.consent-check input {
+  width: 17px;
+  height: 17px;
+  margin-top: 1px;
+  flex-shrink: 0;
+  accent-color: var(--green);
+}
+
+.consent-check a {
+  color: var(--green-dark);
+  font-weight: 700;
+}

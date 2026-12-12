@@ -5,6 +5,7 @@ import { Icone } from '../../components/common/Icone'
 import { CampoAcesso } from './CampoAcesso'
 import { CadastroConcluido } from './CadastroConcluido'
 import { UFS, formatarMatricula, cadastrarUsuario, validarCadastro, type DadosCadastro } from './cadastro'
+import { ROTAS_LEGAIS } from '../legal/documentosLegais'
 
 type PaginaCadastroProps = {
   aoVoltar: () => void
@@ -19,6 +20,7 @@ const CADASTRO_VAZIO: DadosCadastro = {
   crmvUf: 'ES',
   crmvNumero: '',
   matricula: '',
+  aceite: false,
 }
 
 const ROTULOS_PAPEL = { veterinarian: '🩺 Veterinário(a)', attendant: '📚 Estudante' } as const
@@ -167,6 +169,26 @@ export function PaginaCadastro({ aoVoltar }: PaginaCadastroProps) {
               required
             />
           )}
+
+          <label className="consent-check">
+            <input
+              type="checkbox"
+              checked={dados.aceite}
+              onChange={(evento) => set('aceite', evento.target.checked)}
+              required
+            />
+            <span>
+              Li e concordo com os{' '}
+              <a href={ROTAS_LEGAIS.termos} target="_blank" rel="noopener noreferrer">
+                Termos de Uso
+              </a>{' '}
+              e a{' '}
+              <a href={ROTAS_LEGAIS.privacidade} target="_blank" rel="noopener noreferrer">
+                Política de Privacidade
+              </a>
+              .
+            </span>
+          </label>
 
           {mensagem && (
             <p className="form-message error" role="status">

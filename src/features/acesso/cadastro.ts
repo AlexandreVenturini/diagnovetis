@@ -1,6 +1,8 @@
 import { AutenticacaoService } from '../../services/AutenticacaoService'
 import { PerfilService } from '../../services/PerfilService'
 import type { Papel } from './perfil'
+import { POLITICA_PRIVACIDADE } from '../legal/politicaPrivacidade'
+import { TERMOS_USO } from '../legal/termosUso'
 
 const autenticacaoService = new AutenticacaoService()
 const perfilService = new PerfilService()
@@ -16,6 +18,7 @@ export type DadosCadastro = {
   crmvUf: string
   crmvNumero: string
   matricula: string
+  aceite: boolean
 }
 
 export function formatarMatricula(valor: string) {
@@ -31,6 +34,7 @@ export function validarCadastro(dados: DadosCadastro): string {
   if (dados.papel === 'veterinarian' && !/^\d{1,10}$/.test(dados.crmvNumero))
     return 'Informe o número do CRMV (somente números).'
   if (dados.papel === 'attendant' && dados.matricula.length < 4) return 'Informe sua matrícula do IFES.'
+  if (!dados.aceite) return 'Para criar a conta, aceite os Termos de Uso e a Política de Privacidade.'
   return ''
 }
 
@@ -55,7 +59,14 @@ export async function cadastrarUsuario(dados: DadosCadastro): Promise<string> {
   const { erro, comSessao } = await autenticacaoService.cadastrar({
     email: dados.email.trim(),
     senha: dados.senha,
-    metadados: { role: dados.papel, name: dados.nome.trim(), crmv, matricula },
+    metadados: {
+      role: dados.papel,
+      name: dados.nome.trim(),
+      crmv,
+      matricula,
+      termos_aceitos_em: new Date().toISOString(),
+      termos_versao: `${TERMOS_USO.atualizadoEm} / ${POLITICA_PRIVACIDADE.atualizadoEm}`,
+    },
   })
   if (erro)
     return erro.includes('Database error')
