@@ -95,6 +95,7 @@ export const POLITICA_PRIVACIDADE: DocumentoLegal = {
       itens: [
         `Responsável pelo sistema: ${INSTITUICAO.contatoSistema}`,
         `Encarregado pelo tratamento de dados pessoais do Ifes: ${INSTITUICAO.contatoEncarregado}`,
+        `Ouvidoria do Ifes, para pedidos sobre os seus dados: ${INSTITUICAO.contatoOuvidoria}`,
       ],
     },
     {
