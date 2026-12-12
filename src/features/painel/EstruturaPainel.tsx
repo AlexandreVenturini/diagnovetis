@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import { Cabecalho } from '../../components/layout/Cabecalho'
 import { PainelAdmin } from '../admin/PainelAdmin'
 import { PaginaGuia } from '../guia/PaginaGuia'
+import { RodapePainel } from '../legal/LinksLegais'
 
 export type UsuarioPainel = { email: string; nome: string; ehAdmin: boolean } | null
 
@@ -57,6 +58,7 @@ export function EstruturaPainel({
           </>
         )}
       </main>
+      <RodapePainel />
     </div>
   )
 }

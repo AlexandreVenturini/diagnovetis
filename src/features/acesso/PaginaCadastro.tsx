@@ -6,6 +6,7 @@ import { CampoAcesso } from './CampoAcesso'
 import { CadastroConcluido } from './CadastroConcluido'
 import { UFS, formatarMatricula, cadastrarUsuario, validarCadastro, type DadosCadastro } from './cadastro'
 import { ROTAS_LEGAIS } from '../legal/documentosLegais'
+import { LinksLegais } from '../legal/LinksLegais'
 
 type PaginaCadastroProps = {
   aoVoltar: () => void
@@ -205,6 +206,7 @@ export function PaginaCadastro({ aoVoltar }: PaginaCadastroProps) {
           <button type="button" className="auth-link" onClick={aoVoltar}>
             ← Já tenho uma conta
           </button>
+          <LinksLegais />
         </footer>
       </section>
     </main>

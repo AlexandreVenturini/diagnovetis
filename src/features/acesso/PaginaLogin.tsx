@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { Marca } from '../../components/common/Marca'
+import { LinksLegais } from '../legal/LinksLegais'
 import { CampoAcesso } from './CampoAcesso'
 import { AutenticacaoService } from '../../services/AutenticacaoService'
 
@@ -97,6 +98,7 @@ export function PaginaLogin({ aviso, aoDispensarAviso, aoCadastrar }: PaginaLogi
           <button type="button" className="auth-link auth-link--spaced" onClick={aoCadastrar}>
             Criar nova conta
           </button>
+          <LinksLegais />
         </footer>
       </section>
     </main>
