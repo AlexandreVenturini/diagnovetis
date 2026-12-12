@@ -12,7 +12,7 @@ export const INSTITUICAO = {
   contatoEncarregado: '[contato do encarregado de dados do Ifes: definir com o Ifes]',
 }
 
-export const ROTAS_LEGAIS = { privacidade: '#/privacidade' } as const
+export const ROTAS_LEGAIS = { privacidade: '#/privacidade', termos: '#/termos' } as const
 
 export type RotaLegal = keyof typeof ROTAS_LEGAIS
 
