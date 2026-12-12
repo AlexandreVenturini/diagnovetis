@@ -67,7 +67,7 @@ export const TERMOS_USO: DocumentoLegal = {
     {
       titulo: '9. Alterações e contato',
       paragrafos: [
-        `Estes termos podem ser atualizados, com a data da última versão no início da página. Dúvidas e pedidos: ${INSTITUICAO.contatoSistema}.`,
+        `Estes termos podem ser atualizados, com a data da última versão no início da página. Dúvidas e pedidos: ${INSTITUICAO.contatoSistema}, ou pela Ouvidoria do Ifes: ${INSTITUICAO.contatoOuvidoria}.`,
       ],
     },
   ],
