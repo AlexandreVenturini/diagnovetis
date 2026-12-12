@@ -8,8 +8,9 @@ export const INSTITUICAO = {
   sistema: 'DiagnoVetis',
   nome: 'Instituto Federal do Espírito Santo (Ifes), Campus Santa Teresa',
   setor: 'Hospital Veterinário / curso de Medicina Veterinária',
-  contatoSistema: '[e-mail do responsável pelo sistema: definir com o Ifes]',
-  contatoEncarregado: '[contato do encarregado de dados do Ifes: definir com o Ifes]',
+  contatoSistema: 'Coordenadoria do curso de Medicina Veterinária do Ifes Campus Santa Teresa',
+  contatoEncarregado: 'encarregado.lgpd@ifes.edu.br, telefone (27) 3357-7500, ramal 2007',
+  contatoOuvidoria: 'ouvidoria@ifes.edu.br ou plataforma Fala.BR (falabr.cgu.gov.br)',
 }
 
 export const ROTAS_LEGAIS = { privacidade: '#/privacidade' } as const
