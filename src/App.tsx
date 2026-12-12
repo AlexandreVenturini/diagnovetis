@@ -5,6 +5,9 @@ import { verificarAcesso, type Papel } from './features/acesso/perfil'
 import { PainelVeterinario } from './features/veterinario/PainelVeterinario'
 import { PainelEstudante } from './features/estudante/PainelEstudante'
 import { AutenticacaoService, type UsuarioSessao } from './services/AutenticacaoService'
+import { DOCUMENTOS_LEGAIS } from './features/legal/documentos'
+import { useRotaLegal } from './features/legal/documentosLegais'
+import { PaginaDocumentoLegal } from './features/legal/PaginaDocumentoLegal'
 
 type UsuarioAutenticado = { email: string; nome: string; ehAdmin: boolean }
 
@@ -17,6 +20,7 @@ function App() {
   const [cadastrando, setCadastrando] = useState(false)
   const [aviso, setAviso] = useState('')
   const idRequisicao = useRef(0)
+  const rotaLegal = useRotaLegal()
 
   async function aplicarSessao(usuarioSessao: UsuarioSessao | null) {
     const atual = ++idRequisicao.current
@@ -70,6 +74,8 @@ function App() {
   async function sair() {
     await autenticacaoService.sair()
   }
+
+  if (rotaLegal) return <PaginaDocumentoLegal documento={DOCUMENTOS_LEGAIS[rotaLegal]} />
 
   if (verificandoSessao) {
     return (

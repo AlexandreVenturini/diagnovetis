@@ -1,0 +1,79 @@
+.legal-page {
+  min-height: 100svh;
+  padding: 32px 16px;
+  background: var(--page);
+}
+
+.legal-card {
+  width: min(100%, 820px);
+  margin: 0 auto;
+  padding: 32px 36px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 3px 6px rgb(0 0 0 / 12%);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.legal-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.legal-header .brand-mark {
+  width: 44px;
+  height: 44px;
+  margin: 0;
+}
+
+.legal-header strong {
+  display: block;
+  color: var(--green-dark);
+  font-size: 20px;
+}
+
+.legal-header span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.legal-card h1 {
+  margin: 4px 0 0;
+  color: var(--green-dark);
+  font-size: 28px;
+}
+
+.legal-card h2 {
+  margin: 24px 0 6px;
+  color: var(--green-dark);
+  font-size: 17px;
+}
+
+.legal-card p,
+.legal-card li {
+  font-size: 15px;
+}
+
+.legal-card ul {
+  margin: 6px 0;
+  padding-left: 22px;
+}
+
+.legal-card .legal-date {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media (max-width: 620px) {
+  .legal-page {
+    padding: 0;
+  }
+
+  .legal-card {
+    padding: 22px 18px;
+    border-radius: 0;
+  }
+}
